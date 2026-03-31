@@ -1,6 +1,8 @@
 # BlueMuse to Blink
 
-EEG blink detection pipeline using the **Muse 1 headset**. Built to experiment with raw EEG streaming and develop a real-time blink classifier — the data collection and streaming infrastructure here is directly usable for your mental health/athlete EEG analysis work.
+EEG blink detection pipeline using the **Muse 1 headset**. Built to experiment with raw EEG streaming and develop a real-time blink classifier —>  the data collection and streaming infrastructure here is directly usable for your EEG analysis work.
+
+In my case it was used for work with mental signals for mental health analysis in high-performance people.
 
 ---
 
@@ -12,11 +14,11 @@ Streams EEG data from the Muse headset, collects labeled blink/no-blink sessions
 
 ## The Model
 
-Supervised learning — specifically a **Random Forest classifier**:
+It is a simple elementary version of Supervised learning using specifically a **Random Forest classifier**, this is more to see the feature extraction in BCI/EEG data analysis.
 
-- **Supervised** — trained on labeled examples: EEG windows explicitly tagged as "blink" or "no blink"
-- **Random Forest** — trains 100 decision trees, each on a random subset of the data, then takes a majority vote across all trees to make a prediction
-- **Classification** — output is a binary label (blink = 1, no blink = 0) plus a confidence score
+- **Supervised** —> trained on labeled examples: EEG windows explicitly tagged as "blink" or "no blink"
+- **Random Forest** —> trains 100 decision trees, each on a random subset of the data, then takes a majority vote across all trees to make a prediction
+- **Classification** —> output is a binary label (blink = 1, no blink = 0) plus a confidence score
 
 **What it learned from:** 6 statistical features extracted from 1-second EEG windows on the forehead channels (AF7, AF8):
 
@@ -41,6 +43,28 @@ These features capture the characteristic spike in signal that a blink produces 
 For your pipeline: the raw EEG coming out of the LSL stream is what your data cleaning and analysis code will receive.
 
 ---
+
+
+---
+
+## Getting Connected
+
+This project uses **BlueMuse** on Windows to stream EEG data from the Muse headset over LSL.
+
+### Quick Start
+
+1. **Download** [BlueMuse 2.4.0.0](https://github.com/kowalej/BlueMuse/releases) and extract the zip.
+2. **Enable Developer Mode** — `Settings → Update & Security → For developers → Developer mode`.
+3. **Open PowerShell as Administrator**, navigate to the extracted folder, and run:
+   ```powershell
+   Set-ExecutionPolicy Bypass -Scope Process
+   Unblock-File -Path ".\Add-AppDevPackage.ps1"
+   .\Add-AppDevPackage.ps1
+   ```
+4. **Launch BlueMuse**, turn on your Muse headset, and hit **Start Streaming**. and DONE.
+5. **Run any script** in this repo ->  it picks up the LSL stream automatically.
+
+> For detailed troubleshooting (execution policy errors, developer license issues, etc.), see [`docs/BlueMuse_Windows_PowerShell_Install.md`](docs/BlueMuse_Windows_PowerShell_Install.md).
 
 ## Pipeline
 
